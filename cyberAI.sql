@@ -4,7 +4,7 @@ CREATE DATABASE IF NOT EXISTS cybershield_db
 
 USE cybershield_db;
 
-CREATE TABLE users (
+CREATE TABLE IF NOT EXISTS users (
     user_id INT AUTO_INCREMENT PRIMARY KEY,
     full_name VARCHAR(120) NOT NULL,
     email VARCHAR(180) NOT NULL UNIQUE,
@@ -13,25 +13,25 @@ CREATE TABLE users (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
-CREATE TABLE submissions (
+CREATE TABLE IF NOT EXISTS submissions (
     submission_id INT AUTO_INCREMENT PRIMARY KEY,
-    user_id INT NOT NULL,
+    user_id INT NULL,
     input_type ENUM('text', 'screenshot') NOT NULL,
-    raw_text TEXT NULL,                        -- Used when input_type = 'text'
-    screenshot_path VARCHAR(500) NULL,         -- File path/URL when input_type = 'screenshot'
-    ocr_extracted_text TEXT NULL,              -- Output from Preprocessing OCR step
+    raw_text TEXT NULL,
+    screenshot_path VARCHAR(500) NULL,
+    ocr_extracted_text TEXT NULL,
     ocr_status ENUM('not_required', 'pending', 'completed', 'failed') NOT NULL DEFAULT 'not_required',
     submitted_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
 
     CONSTRAINT fk_submissions_user
         FOREIGN KEY (user_id) REFERENCES users(user_id)
-        ON DELETE CASCADE
+        ON DELETE SET NULL
 );
 
-CREATE TABLE guidelines (
+CREATE TABLE IF NOT EXISTS guidelines (
     guideline_id INT AUTO_INCREMENT PRIMARY KEY,
     title VARCHAR(200) NOT NULL,
-    category VARCHAR(100) NOT NULL,            -- e.g., Cyberbullying, Hate Speech, Doxxing, Harassment
+    category VARCHAR(100) NOT NULL,
     description TEXT NOT NULL,
     severity_level ENUM('low', 'medium', 'high', 'critical') NOT NULL DEFAULT 'medium',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -43,18 +43,73 @@ CREATE TABLE guidelines (
         ON DELETE RESTRICT
 );
 
-CREATE TABLE laws (
-    law_id INT AUTO_INCREMENT PRIMARY KEY,
-    law_code VARCHAR(80) NOT NULL,             -- e.g., "Section 66A", "Cybercrime Act §12"
-    title VARCHAR(255) NOT NULL,
-    jurisdiction VARCHAR(100) DEFAULT 'National',
-    summary TEXT NOT NULL,
-    document_file_path VARCHAR(500) NULL,      -- Uploaded PDF/DOCX legal document path
-    uploaded_by INT NOT NULL,                  -- Admin user_id
-    uploaded_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+CREATE TABLE IF NOT EXISTS law_sections (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    law_name_my VARCHAR(255) NULL,
+    law_name_en VARCHAR(255) NULL,
+    section_number VARCHAR(50) NOT NULL,
+    section_title_my VARCHAR(255) NULL,
+    section_title_en VARCHAR(255) NULL,
+    crime_category VARCHAR(100) NULL,
+    description_my TEXT NULL,
+    description_en TEXT NULL,
+    examples_my TEXT NULL,
+    examples_en TEXT NULL,
+    punishment_my TEXT NULL,
+    punishment_en TEXT NULL,
+    max_imprisonment VARCHAR(100) NULL,
+    fine_info TEXT NULL,
+    document_file_path VARCHAR(500) NULL,
+    uploaded_by INT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
 
-    CONSTRAINT fk_laws_admin
+    CONSTRAINT fk_law_sections_user
         FOREIGN KEY (uploaded_by) REFERENCES users(user_id)
-        ON DELETE RESTRICT
+        ON DELETE SET NULL,
+
+    INDEX idx_law_sections_category (crime_category),
+    INDEX idx_law_sections_section (section_number)
 );
 
+CREATE TABLE IF NOT EXISTS detection_results (
+    result_id INT AUTO_INCREMENT PRIMARY KEY,
+    submission_id INT NOT NULL,
+    detected_language VARCHAR(20) NOT NULL DEFAULT 'auto',
+    predicted_category VARCHAR(100) NOT NULL,
+    confidence_score DECIMAL(5, 4) NULL,
+    is_threat BOOLEAN NOT NULL DEFAULT FALSE,
+    matched_guideline_id INT NULL,
+    matched_law_section_id INT NULL,
+    analyzed_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT fk_results_submission
+        FOREIGN KEY (submission_id) REFERENCES submissions(submission_id)
+        ON DELETE CASCADE,
+
+    CONSTRAINT fk_results_guideline
+        FOREIGN KEY (matched_guideline_id) REFERENCES guidelines(guideline_id)
+        ON DELETE SET NULL,
+
+    CONSTRAINT fk_results_law_section
+        FOREIGN KEY (matched_law_section_id) REFERENCES law_sections(id)
+        ON DELETE SET NULL
+);
+
+CREATE TABLE IF NOT EXISTS user_reports (
+    report_id INT AUTO_INCREMENT PRIMARY KEY,
+    result_id INT NULL,
+    user_id INT NULL,
+    reported_category VARCHAR(100) NOT NULL,
+    notes TEXT NULL,
+    status ENUM('pending', 'reviewed', 'resolved') NOT NULL DEFAULT 'pending',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT fk_reports_result
+        FOREIGN KEY (result_id) REFERENCES detection_results(result_id)
+        ON DELETE SET NULL,
+
+    CONSTRAINT fk_reports_user
+        FOREIGN KEY (user_id) REFERENCES users(user_id)
+        ON DELETE SET NULL
+);

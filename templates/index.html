@@ -14,7 +14,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
     <link rel="stylesheet"
-href="{{ url_for('static', filename='style.css') }}">
+href="{{ url_for('static', filename='css/style.css') }}">
 
 </head>
 <body>
@@ -252,6 +252,117 @@ href="{{ url_for('static', filename='style.css') }}">
             </div>
         </div>
 
+    </section>
+
+
+    <!-- Threat Detection Section -->
+    <section id="features" class="py-5 px-3">
+    <div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="p-4 p-md-5 rounded-4"
+                 style="background: rgba(7, 19, 41, 0.85); border: 1px solid rgba(255, 197, 65, 0.45); backdrop-filter: blur(12px);">
+
+                <div class="text-center mb-4">
+                    <span class="text-warning small fw-semibold text-uppercase">AI Threat Scanner</span>
+                    <h3 class="mt-1 fw-bold text-white">Check Message, Link, or Screenshot</h3>
+                    <p class="text-secondary mb-0">
+                        Paste suspicious text/links or upload a screenshot in Myanmar or English.
+                    </p>
+                </div>
+
+                <!-- Mode Switcher: Text vs Screenshot (OCR) -->
+                <ul class="nav nav-pills nav-fill mb-4" id="scanModeTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active bg-warning text-dark fw-semibold"
+                                id="text-tab"
+                                data-bs-toggle="pill"
+                                data-bs-target="#text-pane"
+                                type="button"
+                                role="tab">
+                            <i class="bi bi-chat-text me-1"></i> Text Input
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link text-white"
+                                id="ocr-tab"
+                                data-bs-toggle="pill"
+                                data-bs-target="#ocr-pane"
+                                type="button"
+                                role="tab">
+                            <i class="bi bi-card-image me-1"></i> Screenshot (OCR)
+                        </button>
+                    </li>
+                </ul>
+
+                <div class="tab-content" id="scanModeContent">
+                    <!-- 1. Existing Text Input Pane -->
+                    <div class="tab-pane fade show active" id="text-pane" role="tabpanel">
+                        <div class="mb-3">
+                            <label for="threatInput" class="form-label text-light">Input Text</label>
+                            <textarea id="threatInput"
+                                      class="form-control bg-dark text-white border-warning-subtle"
+                                      rows="4"
+                                      placeholder="Type or paste a message here..."></textarea>
+                        </div>
+
+                        <div class="d-flex justify-content-end">
+                            <button type="button" id="predictBtn" class="get-started border-0">
+                                <i class="bi bi-search-heart"></i>
+                                Analyze Threat
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 2. New Screenshot (OCR) Pane -->
+                    <div class="tab-pane fade" id="ocr-pane" role="tabpanel">
+                        <div class="mb-3">
+                            <label for="screenshotInput" class="form-label text-light">Upload Screenshot (PNG, JPG, WEBP)</label>
+                            <input type="file"
+                                   id="screenshotInput"
+                                   name="file"
+                                   accept="image/*"
+                                   class="form-control bg-dark text-white border-warning-subtle">
+                        </div>
+
+                        <!-- Optional Preview of Extracted OCR Text -->
+                        <div class="mb-3">
+                            <label for="ocrTextPreview" class="form-label text-secondary small">Extracted OCR Text</label>
+                            <textarea id="ocrTextPreview"
+                                      class="form-control bg-dark text-light border-secondary"
+                                      rows="3"
+                                      readonly
+                                      placeholder="Extracted text from screenshot will appear here..."></textarea>
+                        </div>
+
+                        <div class="d-flex justify-content-end">
+                            <button type="button" id="ocrPredictBtn" class="get-started border-0">
+                                <i class="bi bi-upc-scan"></i>
+                                Scan Screenshot
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Shared Result Box -->
+                <div id="predictionResult" class="mt-4 d-none">
+                    <div class="p-3 rounded-3"
+                         style="background: rgba(2, 8, 23, 0.9); border: 1px solid rgba(255, 193, 59, 0.4);">
+                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                            <div>
+                                <span class="text-secondary small">Detected Category:</span>
+                                <h5 id="resultCategory" class="mb-0 text-warning fw-bold">-</h5>
+                            </div>
+                            <span id="resultLangBadge" class="badge bg-warning text-dark">-</span>
+                        </div>
+                        <p id="resultMeta" class="small text-secondary mt-2 mb-0"></p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    </div>
     </section>
 
 
