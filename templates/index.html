@@ -1,0 +1,290 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CyberShield AI</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+<body>
+
+    <!-- Background Effects -->
+    <div class="bg-glow"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg custom-navbar">
+        <div class="container-fluid">
+
+            <!-- Logo -->
+            <a class="navbar-brand logo" href="#">
+                <i class="bi bi-shield-lock"></i>
+                <span>CyberShield <b>AI</b></span>
+            </a>
+
+            <!-- Mobile Toggle -->
+            <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarMenu">
+                <i class="bi bi-list"></i>
+            </button>
+
+            <!-- Menu -->
+            <div class="collapse navbar-collapse" id="navbarMenu">
+
+                <ul class="navbar-nav mx-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#">
+                            <i class="bi bi-house-fill"></i> Home
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#features">Features</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#how-it-works">How It Works</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#legal">Legal Support</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+
+                </ul>
+
+                <!-- Navbar Buttons -->
+                <div class="nav-buttons">
+
+                    <a href="#" class="login-btn">
+                        <i class="bi bi-box-arrow-in-right"></i>
+                        Login
+                    </a>
+
+                    <a href="#" class="register-btn">
+                        <i class="bi bi-person-plus-fill"></i>
+                        Register
+                    </a>
+
+                </div>
+
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+
+        <div class="container-fluid">
+            <div class="row align-items-center">
+
+                <!-- Left Content -->
+                <div class="col-lg-6 hero-content">
+
+                    <div class="subtitle">
+                        AI-POWERED SOCIAL MEDIA SAFETY
+                        <span></span>
+                    </div>
+
+                    <h1>
+                        CyberShield <span>AI</span>
+                    </h1>
+
+                    <h2>
+                        
+                        <span>Intelligent Cyber Threats Detection And Reporting System</span>
+                    </h2>
+
+                    <p>
+                        Detect harmful content, get legal support,
+                        <br class="desktop-break">
+                        and stay safe in the digital world.
+                    </p>
+
+                    <!-- Hero Buttons -->
+                    <div class="hero-buttons">
+
+                        <a href="#features" class="get-started">
+                            <i class="bi bi-shield-fill-check"></i>
+                            Get Started
+                            <i class="bi bi-arrow-right"></i>
+                        </a>
+
+                        <button class="watch-demo" id="watchDemo">
+                            <i class="bi bi-play"></i>
+                            Learn More
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Right Illustration -->
+                <div class="col-lg-6 hero-image">
+
+                    <div class="circuit circuit-one"></div>
+                    <div class="circuit circuit-two"></div>
+
+                    <div class="shield-wrapper">
+
+                        <div class="orbit orbit-one"></div>
+                        <div class="orbit orbit-two"></div>
+
+                        <!-- Shield SVG -->
+                        <svg class="shield-svg"
+                            viewBox="0 0 300 340"
+                            xmlns="http://www.w3.org/2000/svg">
+
+                            <defs>
+                                <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#fff2a0"/>
+                                    <stop offset="45%" stop-color="#ffc12e"/>
+                                    <stop offset="100%" stop-color="#a9680c"/>
+                                </linearGradient>
+
+                                <linearGradient id="shieldDark" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#19233d"/>
+                                    <stop offset="100%" stop-color="#020817"/>
+                                </linearGradient>
+
+                                <filter id="glow">
+                                    <feGaussianBlur stdDeviation="5" result="blur"/>
+                                    <feMerge>
+                                        <feMergeNode in="blur"/>
+                                        <feMergeNode in="SourceGraphic"/>
+                                    </feMerge>
+                                </filter>
+                            </defs>
+
+                            <!-- Outer Shield -->
+                            <path d="M150 8
+                            C110 40 75 43 30 55
+                            L30 165
+                            C30 245 95 300 150 330
+                            C205 300 270 245 270 165
+                            L270 55
+                            C225 43 190 40 150 8Z"
+                            fill="url(#shieldDark)"
+                            stroke="url(#gold)"
+                            stroke-width="10"
+                            filter="url(#glow)"/>
+
+                            <!-- Inner Shield -->
+                            <path d="M150 27
+                            C112 52 80 57 48 66
+                            L48 165
+                            C48 230 100 278 150 307
+                            C200 278 252 230 252 165
+                            L252 66
+                            C220 57 188 52 150 27Z"
+                            fill="none"
+                            stroke="#d99b26"
+                            stroke-width="2"/>
+
+                            <!-- Justice Scale -->
+                            <g stroke="url(#gold)"
+                            fill="none"
+                            stroke-width="5"
+                            stroke-linecap="round"
+                            stroke-linejoin="round">
+
+                                <!-- Center -->
+                                <path d="M150 105 L150 230"/>
+                                <path d="M120 230 L180 230"/>
+                                <path d="M132 220 L168 220"/>
+                                <path d="M150 100 L150 95"/>
+
+                                <!-- Top -->
+                                <path d="M150 95 L150 120"/>
+                                <path d="M105 130 L195 130"/>
+                                <path d="M150 120 L105 130"/>
+                                <path d="M150 120 L195 130"/>
+
+                                <!-- Left Scale -->
+                                <path d="M105 130 L80 190"/>
+                                <path d="M105 130 L125 190"/>
+                                <path d="M80 190 Q102 210 125 190"/>
+                                <path d="M80 190 L125 190"/>
+
+                                <!-- Right Scale -->
+                                <path d="M195 130 L175 190"/>
+                                <path d="M195 130 L220 190"/>
+                                <path d="M175 190 Q197 210 220 190"/>
+                                <path d="M175 190 L220 190"/>
+
+                                <!-- Top Decoration -->
+                                <circle cx="150" cy="88" r="7"
+                                fill="url(#gold)"/>
+
+                            </g>
+
+                        </svg>
+
+                        <div class="platform"></div>
+
+                    </div>
+
+                    <!-- Decorative Particles -->
+                    <div class="particle particle-1"></div>
+                    <div class="particle particle-2"></div>
+                    <div class="particle particle-3"></div>
+                    <div class="particle particle-4"></div>
+
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- Demo Modal -->
+    <div class="modal fade" id="demoModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content demo-modal">
+
+                <div class="modal-header">
+                    <h5 class="modal-title">CyberShield AI Demo</h5>
+                    <button type="button" class="btn-close btn-close-white"
+                        data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body text-center">
+                    <i class="bi bi-shield-check demo-icon"></i>
+                    <h4>Stay Safe Online</h4>
+                    <p>
+                        CyberShield AI helps detect harmful content
+                        and provides digital safety support.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JS -->
+   <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
