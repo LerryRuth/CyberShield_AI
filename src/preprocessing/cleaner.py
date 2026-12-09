@@ -22,7 +22,7 @@ def clean_text_value(text: str, language: str | None = None) -> str:
     - Lowercase and filter characters by language (`english` vs `myanmar`)
     - Normalize whitespace
     """
-    if not isinstance(text, str):
+    if not isinstance(text, str) or not text.strip():
         return ""
 
     cleaned = text
@@ -40,6 +40,9 @@ def clean_text_value(text: str, language: str | None = None) -> str:
     elif lang == "myanmar":
         cleaned = cleaned.lower()
         # Keep Myanmar Unicode (\u1000-\u109F), Myanmar Extended (\uAA60-\uAA7F), English letters, and digits
+        cleaned = re.sub(r"[^\u1000-\u109F\uAA60-\uAA7Fa-z0-9\s]", " ", cleaned)
+    else:
+        cleaned = cleaned.lower()
         cleaned = re.sub(r"[^\u1000-\u109F\uAA60-\uAA7Fa-z0-9\s]", " ", cleaned)
 
     return re.sub(r"\s+", " ", cleaned).strip()
