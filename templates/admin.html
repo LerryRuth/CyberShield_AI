@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CyberShield AI — Admin Panel</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/static/css/admin.css" />
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen">
+  <div class="max-w-6xl mx-auto px-4 py-8">
+    <!-- Header -->
+    <header class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-800">
+      <div>
+        <h1 class="text-2xl font-bold tracking-tight text-amber-400">CyberShield AI — Admin Console</h1>
+        <p class="text-sm text-slate-400 mt-1">Manage users, guidelines, law sections, and user reports.</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="/logout" class="px-3.5 py-2 rounded-lg bg-rose-600/20 text-rose-300 hover:bg-rose-600/30 text-sm font-medium transition">
+          Sign Out
+        </a>
+      </div>
+    </header>
+
+    <!-- Overview & Threat Summary -->
+    <section aria-label="System Overview" class="mt-6 space-y-3">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
+          <p class="text-xs text-slate-400">Total Users</p>
+          <p id="stat-total-users" class="text-2xl font-bold text-slate-100 mt-1 tabular-nums">0</p>
+        </div>
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
+          <p class="text-xs text-slate-400">Total Scans</p>
+          <p id="stat-total-scans" class="text-2xl font-bold text-slate-100 mt-1 tabular-nums">0</p>
+        </div>
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
+          <p class="text-xs text-slate-400">Threats Detected</p>
+          <p id="stat-threat-count" class="text-2xl font-bold text-rose-400 mt-1 tabular-nums">0</p>
+        </div>
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
+          <p class="text-xs text-slate-400">Pending Reports</p>
+          <p id="stat-pending-reports" class="text-2xl font-bold text-amber-400 mt-1 tabular-nums">0</p>
+        </div>
+      </div>
+
+      <div id="category-breakdown-bar" class="bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 flex flex-wrap items-center gap-2 text-xs">
+        <span class="text-slate-400 font-medium mr-1">Category Summary:</span>
+        <span class="px-2.5 py-1 rounded bg-slate-800 text-slate-200">CyberBullying: <strong id="cat-count-CyberBullying">0</strong></span>
+        <span class="px-2.5 py-1 rounded bg-slate-800 text-slate-200">Harassment: <strong id="cat-count-Harassment">0</strong></span>
+        <span class="px-2.5 py-1 rounded bg-slate-800 text-slate-200">OnlineScam: <strong id="cat-count-OnlineScam">0</strong></span>
+        <span class="px-2.5 py-1 rounded bg-slate-800 text-slate-200">Misinformation: <strong id="cat-count-Misinformation">0</strong></span>
+        <span class="px-2.5 py-1 rounded bg-slate-800 text-emerald-300">Safety: <strong id="cat-count-Safety">0</strong></span>
+      </div>
+    </section>
+
+    <!-- Alert Banner -->
+    <div id="admin-alert" class="hidden mt-4 px-4 py-3 rounded-lg text-sm font-medium"></div>
+
+    <!-- Tabs -->
+    <nav class="flex flex-wrap gap-2 mt-6 border-b border-slate-800 pb-3" aria-label="Admin Sections">
+      <button type="button" data-tab="users" class="admin-tab px-4 py-2 rounded-lg text-sm font-semibold bg-amber-400 text-slate-950">
+        View Users
+      </button>
+      <button type="button" data-tab="guidelines" class="admin-tab px-4 py-2 rounded-lg text-sm font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800">
+        Manage Guidelines
+      </button>
+      <button type="button" data-tab="laws" class="admin-tab px-4 py-2 rounded-lg text-sm font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800">
+        Upload Laws
+      </button>
+      <button type="button" data-tab="reports" class="admin-tab px-4 py-2 rounded-lg text-sm font-semibold bg-slate-900 text-slate-300 hover:bg-slate-800">
+        User Reports
+      </button>
+    </nav>
+
+    <!-- TAB 1: VIEW USERS -->
+    <section id="section-users" class="admin-section mt-6">
+      <div class="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden">
+        <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
+          <h2 class="text-base font-semibold">Registered Users</h2>
+          <span id="users-total-badge" class="text-xs px-2.5 py-1 rounded-full bg-slate-800 text-slate-300">0 users</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-slate-950/60 text-slate-400 border-b border-slate-800">
+              <tr>
+                <th class="py-3 px-4">ID</th>
+                <th class="py-3 px-4">Full Name</th>
+                <th class="py-3 px-4">Email</th>
+                <th class="py-3 px-4">Scans</th>
+                <th class="py-3 px-4">Scanned Texts</th>
+                <th class="py-3 px-4">Created At</th>
+              </tr>
+            </thead>
+            <tbody id="users-table-body" class="divide-y divide-slate-800/80">
+              <tr><td colspan="6" class="py-6 px-4 text-center text-slate-400">Loading users...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- User Scanned Texts Modal -->
+    <div id="user-texts-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4">
+      <div class="bg-slate-900 border border-slate-700 rounded-xl max-w-2xl w-full max-h-[82vh] flex flex-col overflow-hidden shadow-2xl">
+        <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between gap-3">
+          <div>
+            <h3 id="user-texts-modal-title" class="text-base font-semibold text-amber-400">Scanned Texts</h3>
+            <p id="user-texts-modal-subtitle" class="text-xs text-slate-400 mt-0.5"></p>
+          </div>
+          <button type="button" id="close-user-texts-modal" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-200">
+            Close
+          </button>
+        </div>
+        <div id="user-texts-modal-body" class="p-5 overflow-y-auto space-y-3 text-sm"></div>
+      </div>
+    </div>
+
+    <!-- TAB 2: MANAGE GUIDELINES -->
+    <section id="section-guidelines" class="admin-section hidden mt-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 h-fit">
+        <h2 id="guideline-form-title" class="text-base font-semibold mb-4">Add Guideline</h2>
+        <form id="guideline-form" class="space-y-4">
+          <input type="hidden" id="guideline-id" value="" />
+
+          <div>
+            <label for="guideline-title-en" class="block text-xs font-medium text-slate-300 mb-1">Title (English) *</label>
+            <input id="guideline-title-en" type="text" required placeholder="e.g., Save Screenshots & Block Sender"
+              class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:border-amber-400" />
+          </div>
+
+          <div>
+            <label for="guideline-title-my" class="block text-xs font-medium text-slate-300 mb-1">Title (Myanmar) *</label>
+            <input id="guideline-title-my" type="text" required placeholder="ဥပမာ - Screenshot သိမ်းပြီး အကောင့်ပိတ်ပါ"
+              class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:border-amber-400" />
+          </div>
+
+          <div>
+            <label for="guideline-category" class="block text-xs font-medium text-slate-300 mb-1">Category *</label>
+            <input id="guideline-category" list="category-suggestions" type="text" required placeholder="CyberBullying, Harassment, OnlineScam..."
+              class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:border-amber-400" />
+          </div>
+
+          <div>
+            <label for="guideline-severity" class="block text-xs font-medium text-slate-300 mb-1">Severity Level</label>
+            <select id="guideline-severity"
+              class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:border-amber-400">
+              <option value="low">low</option>
+              <option value="medium" selected>medium</option>
+              <option value="high">high</option>
+              <option value="critical">critical</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="guideline-desc-en" class="block text-xs font-medium text-slate-300 mb-1">Description (English) *</label>
+            <textarea id="guideline-desc-en" rows="4" required placeholder="Actionable advice in English..."
+              class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:border-amber-400"></textarea>
+          </div>
+
+          <div>
+            <label for="guideline-desc-my" class="block text-xs font-medium text-slate-300 mb-1">Description (Myanmar) *</label>
+            <textarea id="guideline-desc-my" rows="4" required placeholder="အသုံးပြုသူအတွက် မြန်မာဘာသာ လမ်းညွှန်ချက်..."
+              class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:border-amber-400"></textarea>
+          </div>
+
+          <div class="flex items-center gap-2 pt-1">
+            <button type="submit" id="guideline-submit-btn"
+              class="flex-1 py-2 px-4 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-semibold text-sm transition">
+              Save Guideline
+            </button>
+            <button type="button" id="guideline-cancel-btn" class="hidden py-2 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 text-sm">
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div class="lg:col-span-2 bg-slate-900 border border-slate-800 rounded-xl overflow-hidden">
+        <div class="px-5 py-4 border-b border-slate-800">
+          <h2 class="text-base font-semibold">Saved Guidelines</h2>
+        </div>
+        <div id="guidelines-list" class="divide-y divide-slate-800/80">
+          <p class="py-6 px-4 text-center text-sm text-slate-400">Loading guidelines...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: UPLOAD / EDIT LAWS -->
+    <section id="section-laws" class="admin-section hidden mt-6 space-y-6">
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-5">
+        <div class="flex items-center justify-between gap-3 mb-4">
+          <h2 id="law-form-title" class="text-base font-semibold">Add Law Section</h2>
+          <button type="button" id="law-cancel-btn" class="hidden py-1.5 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs">
+            Cancel Edit
+          </button>
+        </div>
+        <form id="law-form" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <input type="hidden" id="law-id" value="" />
+
+          <div>
+            <label for="law-section-number" class="block text-xs font-medium text-slate-300 mb-1">Section Number *</label>
+            <input id="law-section-number" type="text" required placeholder="e.g., 66(d) or 68"
+              class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:border-amber-400" />
+          </div>
+
+          <div>
+            <label for="law-crime-category" class="block text-xs font-medium text-slate-300 mb-1">Crime Category *</label>
+            <input id="law-crime-category" list="category-suggestions" type="text" required placeholder="e.g., Harassment, OnlineScam"
+              class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:border-amber-400" />
+          </div>
+
+          <div>
+            <label for="law-name-my" class="block text-xs font-medium text-slate-300 mb-1">Law Name (Myanmar)</label>
+            <input id="law-name-my" type="text"
+              class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:border-amber-400" />
+          </div>
+
+          <div>
+            <label for="law-name-en" class="block text-xs font-medium text-slate-300 mb-1">Law Name (English)</label>
+            <input id="law-name-en" type="text"
+              class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:border-amber-400" />
+          </div>
+
+          <div>
+            <label for="law-title-my" class="block text-xs font-medium text-slate-300 mb-1">Section Title (Myanmar)</label>
+            <input id="law-title-my" type="text"
+              class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:border-amber-400" />
+          </div>
+
+          <div>
+            <label for="law-title-en" class="block text-xs font-medium text-slate-300 mb-1">Section Title (English)</label>
+            <input id="law-title-en" type="text"
+              class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:border-amber-400" />
+          </div>
+
+          <div>
+            <label for="law-desc-my" class="block text-xs font-medium text-slate-300 mb-1">Description (Myanmar)</label>
+            <textarea id="law-desc-my" rows="3"
+              class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:border-amber-400"></textarea>
+          </div>
+
+          <div>
+            <label for="law-desc-en" class="block text-xs font-medium text-slate-300 mb-1">Description (English)</label>
+            <textarea id="law-desc-en" rows="3"
+              class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:border-amber-400"></textarea>
+          </div>
+
+          <div>
+            <label for="law-punishment-my" class="block text-xs font-medium text-slate-300 mb-1">Punishment (Myanmar)</label>
+            <textarea id="law-punishment-my" rows="2"
+              class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:border-amber-400"></textarea>
+          </div>
+
+          <div>
+            <label for="law-punishment-en" class="block text-xs font-medium text-slate-300 mb-1">Punishment (English)</label>
+            <textarea id="law-punishment-en" rows="2"
+              class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:border-amber-400"></textarea>
+          </div>
+
+          <div>
+            <label for="law-max-imp" class="block text-xs font-medium text-slate-300 mb-1">Max Imprisonment</label>
+            <input id="law-max-imp" type="text" placeholder="e.g., 3 years"
+              class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:border-amber-400" />
+          </div>
+
+          <div>
+            <label for="law-fine-info" class="block text-xs font-medium text-slate-300 mb-1">Fine Info</label>
+            <input id="law-fine-info" type="text" placeholder="e.g., Min 1,000,000 MMK"
+              class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:border-amber-400" />
+          </div>
+
+          <div class="md:col-span-2">
+            <label for="law-source-ref" class="block text-xs font-medium text-slate-300 mb-1">Source Reference</label>
+            <input id="law-source-ref" type="text" placeholder="e.g., Telecommunications Law (2013) Gazette"
+              class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-sm focus:outline-none focus:border-amber-400" />
+          </div>
+
+          <div class="md:col-span-2 flex justify-end">
+            <button type="submit" id="law-submit-btn"
+              class="py-2 px-5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-semibold text-sm transition">
+              Save Law Section
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div class="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden">
+        <div class="px-5 py-4 border-b border-slate-800">
+          <h2 class="text-base font-semibold">Saved Law Sections</h2>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-slate-950/60 text-slate-400 border-b border-slate-800">
+              <tr>
+                <th class="py-3 px-4">ID</th>
+                <th class="py-3 px-4">Section</th>
+                <th class="py-3 px-4">Category</th>
+                <th class="py-3 px-4">Title</th>
+                <th class="py-3 px-4">Source Reference</th>
+                <th class="py-3 px-4">Action</th>
+              </tr>
+            </thead>
+            <tbody id="laws-table-body" class="divide-y divide-slate-800/80">
+              <tr><td colspan="6" class="py-6 px-4 text-center text-slate-400">Loading laws...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: USER REPORTS -->
+    <section id="section-reports" class="admin-section hidden mt-6">
+      <div class="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden">
+        <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
+          <h2 class="text-base font-semibold">User Feedback & Reports</h2>
+          <span id="reports-total-badge" class="text-xs px-2.5 py-1 rounded-full bg-slate-800 text-slate-300">0 reports</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-slate-950/60 text-slate-400 border-b border-slate-800">
+              <tr>
+                <th class="py-3 px-4">ID</th>
+                <th class="py-3 px-4">Reporter</th>
+                <th class="py-3 px-4">Reported Category</th>
+                <th class="py-3 px-4">Notes</th>
+                <th class="py-3 px-4">Status</th>
+                <th class="py-3 px-4">Created At</th>
+              </tr>
+            </thead>
+            <tbody id="reports-table-body" class="divide-y divide-slate-800/80">
+              <tr><td colspan="6" class="py-6 px-4 text-center text-slate-400">Loading reports...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <datalist id="category-suggestions">
+    <option value="CyberBullying"></option>
+    <option value="Harassment"></option>
+    <option value="OnlineScam"></option>
+    <option value="Misinformation"></option>
+    <option value="Safety"></option>
+  </datalist>
+
+  <script src="/static/js/admin.js"></script>
+</body>
+</html>

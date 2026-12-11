@@ -1,5 +1,8 @@
-
+.env
+__pycache__/
+*.pyc
 data/myawady_raw_dataset.csv
 data/myawady_raw_dataset.csv
 data/processed/
 models/*.pkl
+static/uploads/

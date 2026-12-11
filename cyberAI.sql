@@ -31,8 +31,12 @@ CREATE TABLE IF NOT EXISTS submissions (
 CREATE TABLE IF NOT EXISTS guidelines (
     guideline_id INT AUTO_INCREMENT PRIMARY KEY,
     title VARCHAR(200) NOT NULL,
+    title_en VARCHAR(200) NULL,
+    title_my VARCHAR(200) NULL,
     category VARCHAR(100) NOT NULL,
     description TEXT NOT NULL,
+    description_en TEXT NULL,
+    description_my TEXT NULL,
     severity_level ENUM('low', 'medium', 'high', 'critical') NOT NULL DEFAULT 'medium',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     managed_by INT NOT NULL,
@@ -59,7 +63,7 @@ CREATE TABLE IF NOT EXISTS law_sections (
     punishment_en TEXT NULL,
     max_imprisonment VARCHAR(100) NULL,
     fine_info TEXT NULL,
-    document_file_path VARCHAR(500) NULL,
+    source_reference VARCHAR(500) NULL,
     uploaded_by INT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
@@ -101,15 +105,26 @@ CREATE TABLE IF NOT EXISTS user_reports (
     result_id INT NULL,
     user_id INT NULL,
     reported_category VARCHAR(100) NOT NULL,
+    expected_category VARCHAR(100) NULL,
     notes TEXT NULL,
-    status ENUM('pending', 'reviewed', 'resolved') NOT NULL DEFAULT 'pending',
+    screenshot_path VARCHAR(255) NULL,
+    status ENUM('pending', 'reviewed', 'resolved', 'dismissed') NOT NULL DEFAULT 'pending',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-
-    CONSTRAINT fk_reports_result
+    CONSTRAINT fk_user_reports_result
         FOREIGN KEY (result_id) REFERENCES detection_results(result_id)
-        ON DELETE SET NULL,
-
-    CONSTRAINT fk_reports_user
-        FOREIGN KEY (user_id) REFERENCES users(user_id)
         ON DELETE SET NULL
 );
+
+USE cybershield_db;
+
+INSERT INTO users (full_name, email, password_hash, role)
+VALUES (
+    'CyberShield Admin',
+    'adminCyberShield@gmail.com',
+    'scrypt:32768:8:1$3sCUOx15w8a3ILC0$f88cff19783d4f16c7525829baed7dd0befe0b835bb946a3dff9302a0c5030e0949fa32d0f571b6f437d2cf9bd9b6a5fdd4c781d9f2dbef47e1a25bada876a1b',
+    'admin'
+)
+ON DUPLICATE KEY UPDATE
+    full_name = VALUES(full_name),
+    password_hash = VALUES(password_hash),
+    role = VALUES(role);

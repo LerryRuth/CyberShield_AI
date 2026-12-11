@@ -17,3 +17,7 @@ myanmartools
 pyidaungsu
 faiss-cpu
 langchain
+
+//venv\Scripts\activate
+//pip install python-dotenv
+//pip install reportlab

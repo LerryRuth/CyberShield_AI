@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login &amp; Create Account — CyberShield AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="{{ url_for('static', filename='/css/login.css') }}" />
+</head>
+<body>
+  <div class="auth-wrapper">
+    <header class="topbar-container">
+      <nav class="topbar" aria-label="Top Navigation">
+        <a href="/" class="brand">
+          <span class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 36 40" width="30" height="34" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="navGold" x1="0" y1="0" x2="36" y2="40" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FFE29A" />
+                  <stop offset="50%" stop-color="#F2B84B" />
+                  <stop offset="100%" stop-color="#C88722" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M18 2L4 7.5V18.5C4 27.6 9.9 35.9 18 38.5C26.1 35.9 32 27.6 32 18.5V7.5L18 2Z"
+                fill="#0D1224"
+                stroke="url(#navGold)"
+                stroke-width="2.4"
+              />
+              <rect x="17" y="11" width="2" height="16" rx="1" fill="url(#navGold)" />
+              <rect x="13" y="26" width="10" height="2" rx="1" fill="url(#navGold)" />
+              <rect x="11" y="14" width="14" height="2" rx="1" fill="url(#navGold)" />
+              <path d="M11 15L8.5 21H13.5L11 15Z" stroke="url(#navGold)" stroke-width="1.6" stroke-linejoin="round" />
+              <path d="M25 15L22.5 21H27.5L25 15Z" stroke="url(#navGold)" stroke-width="1.6" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span class="brand-text">CyberShield <strong>AI</strong></span>
+        </a>
+
+        <div class="topbar-right">
+          <div class="lang-switch" role="group" aria-label="Language Switcher">
+            <button type="button" class="lang-btn active" data-lang="en">English</button>
+            <button type="button" class="lang-btn" data-lang="my">မြန်မာ</button>
+          </div>
+
+          <button type="button" class="theme-toggle-btn" id="themeToggle" aria-label="Toggle Light or Dark Mode">
+            <i class="bi bi-sun-fill" id="themeIcon"></i>
+            <span id="themeLabel">Light</span>
+          </button>
+
+          <a href="/" class="back-home-btn" id="backHomeBtn" data-i18n="back_home">&larr; Back to Home</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="auth-main">
+      <section class="auth-card" aria-labelledby="authTitle">
+        <div class="card-top-glow" aria-hidden="true"></div>
+
+        <div class="auth-header">
+          <div class="shield-badge" aria-hidden="true">
+            <svg viewBox="0 0 36 40" width="48" height="52" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="badgeGold" x1="0" y1="0" x2="36" y2="40" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FFE29A" />
+                  <stop offset="50%" stop-color="#F2B84B" />
+                  <stop offset="100%" stop-color="#C88722" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M18 2L4 7.5V18.5C4 27.6 9.9 35.9 18 38.5C26.1 35.9 32 27.6 32 18.5V7.5L18 2Z"
+                fill="#0D1224"
+                stroke="url(#badgeGold)"
+                stroke-width="2.4"
+              />
+              <rect x="17" y="11" width="2" height="16" rx="1" fill="url(#badgeGold)" />
+              <rect x="13" y="26" width="10" height="2" rx="1" fill="url(#badgeGold)" />
+              <rect x="11" y="14" width="14" height="2" rx="1" fill="url(#badgeGold)" />
+              <path d="M11 15L8.5 21H13.5L11 15Z" stroke="url(#badgeGold)" stroke-width="1.6" stroke-linejoin="round" />
+              <path d="M25 15L22.5 21H27.5L25 15Z" stroke="url(#badgeGold)" stroke-width="1.6" stroke-linejoin="round" />
+            </svg>
+          </div>
+
+          <span class="portal-label" data-i18n="portal_label">SECURE ACCESS PORTAL</span>
+          <h1 id="authTitle" data-i18n="login_title">Welcome Back</h1>
+          <p id="authSubtitle" data-i18n="login_subtitle">Sign in to monitor your social feeds and access your legal vault.</p>
+        </div>
+
+        <div class="mode-tabs" role="tablist">
+          <button
+            type="button"
+            class="mode-tab active"
+            id="tabLogin"
+            data-mode="login"
+            role="tab"
+            aria-selected="true"
+            data-i18n="tab_login"
+          >
+            Sign In
+          </button>
+          <button
+            type="button"
+            class="mode-tab"
+            id="tabRegister"
+            data-mode="register"
+            role="tab"
+            aria-selected="false"
+            data-i18n="tab_register"
+          >
+            Create Account
+          </button>
+        </div>
+
+        <form id="loginForm" class="auth-form" method="POST" action="#" novalidate>
+          <div class="input-group hidden" id="fullNameGroup">
+            <label for="fullName" data-i18n="label_fullname">Full Name</label>
+            <div class="input-field">
+              <svg class="leading-icon" viewBox="0 0 20 20" width="17" height="17" fill="currentColor" aria-hidden="true">
+                <path d="M10 8a3 3 0 100-6 3 3 0 000 6zM3.465 14.493a1.23 1.23 0 00.41 1.412A9.957 9.957 0 0010 18c2.31 0 4.438-.784 6.131-2.1.43-.333.604-.903.408-1.41a7.002 7.002 0 00-13.074.003z" />
+              </svg>
+              <input type="text" id="fullName" name="fullName" placeholder="Alex Mercer" autocomplete="name" />
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="email" data-i18n="label_email">Email Address</label>
+            <div class="input-field">
+              <svg class="leading-icon" viewBox="0 0 20 20" width="17" height="17" fill="currentColor" aria-hidden="true">
+                <path d="M3 4a2 2 0 00-2 2v1.161l8.441 4.221a1.25 1.25 0 001.118 0L19 7.162V6a2 2 0 00-2-2H3z" />
+                <path d="M19 8.839l-7.77 3.885a2.75 2.75 0 01-2.46 0L1 8.839V14a2 2 0 002 2h14a2 2 0 002-2V8.839z" />
+              </svg>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="you@example.com"
+                required
+                autocomplete="email"
+              />
+            </div>
+          </div>
+
+          <div class="input-group">
+            <div class="label-row">
+              <label for="password" data-i18n="label_password">Password</label>
+              
+            </div>
+            <div class="input-field">
+              <svg class="leading-icon" viewBox="0 0 20 20" width="17" height="17" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M10 1a4.5 4.5 0 00-4.5 4.5V9H5a2 2 0 00-2 2v6a2 2 0 002 2h10a2 2 0 002-2v-6a2 2 0 00-2-2h-.5V5.5A4.5 4.5 0 0010 1zm3 8V5.5a3 3 0 10-6 0V9h6z" clip-rule="evenodd" />
+              </svg>
+              <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="••••••••••••"
+                required
+                minlength="6"
+                maxlength="12"
+                autocomplete="current-password"
+              />
+              <button type="button" class="eye-toggle" id="eyeToggle" aria-label="Show password">
+                <svg viewBox="0 0 20 20" fill="currentColor" width="18" height="18">
+                  <path d="M10 12.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z" />
+                  <path fill-rule="evenodd" d="M.664 10.59a1.651 1.651 0 010-1.186A10.004 10.004 0 0110 3c4.257 0 7.893 2.66 9.336 6.41.147.381.146.804 0 1.186A10.004 10.004 0 0110 17c-4.257 0-7.893-2.66-9.336-6.41zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd" />
+                </svg>
+              </button>
+            </div>
+            <p class="password-hint" id="passwordHint" data-i18n="pw_hint">
+              6–12 characters: uppercase (A-Z), lowercase (a-z), number (0-9) &amp; special symbol (!@#$%).
+            </p>
+          </div>
+
+          <div class="remember-row">
+            <label class="remember-label">
+              <input type="checkbox" id="keepSignedIn" checked />
+              <span data-i18n="keep_signed_in">Keep me signed in on this device</span>
+            </label>
+          </div>
+
+          <div id="statusBox" class="status-box" role="status" aria-live="polite"></div>
+
+          <button type="submit" class="primary-cta" id="submitCta">
+            <span id="submitCtaText" data-i18n="cta_login">Sign In to CyberShield</span>
+            <span class="arrow" aria-hidden="true">&rarr;</span>
+          </button>
+        </form>
+
+        <div class="divider">
+          <span data-i18n="or_continue">or continue with</span>
+        </div>
+
+        <div class="sso-row">
+          <button type="button" class="sso-btn" data-sso="Google">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.7 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/>
+              <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.7z"/>
+              <path fill="#FBBC05" d="M5.3 14.8c-.2-.7-.4-1.5-.4-2.3s.2-1.6.4-2.3L1.6 7.4C.6 9.4 0 11.6 0 14s.6 4.6 1.6 6.6l3.7-2.8z"/>
+              <path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5l-3.7 2.8C3.5 21.4 7.4 24 12 24z"/>
+            </svg>
+            <span>Google</span>
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/js/login.js"></script>
+</body>
+</html>

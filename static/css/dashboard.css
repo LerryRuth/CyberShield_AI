@@ -1,0 +1,51 @@
+
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    /* Light Mode Overrides when `html` does NOT have `.dark` */
+    html:not(.dark) body {
+      background-color: #FFFFFF;
+      color: #161B2C;
+    }
+    html:not(.dark) .theme-lowest { background-color: #FFFFFF; }
+    html:not(.dark) .theme-low { background-color: #F3F2FF; }
+    html:not(.dark) .theme-surface { background-color: #FAF8FF; }
+    html:not(.dark) .theme-container { background-color: #EBEDFF; }
+    html:not(.dark) .theme-container-high { background-color: #E3E7FF; }
+    html:not(.dark) .theme-text { color: #161B2C; }
+    html:not(.dark) .theme-text-muted { color: #4E4635; }
+    html:not(.dark) .theme-border { border-color: #D2C5B0; }
+    html:not(.dark) .theme-btn-primary { background-color: #785A00; color: #FFFFFF; }
+    html:not(.dark) .theme-btn-primary:hover { background-color: #6D5100; }
+    html:not(.dark) .theme-error-badge { background-color: #FFDAD6; color: #93000A; }
+    html:not(.dark) .theme-error-dot { background-color: #BA1A1A; }
+    html:not(.dark) .theme-error-text { color: #BA1A1A; }
+
+    /* Dark Mode Defaults */
+    html.dark .theme-lowest { background-color: #080D1E; }
+    html.dark .theme-low { background-color: #161B2C; }
+    html.dark .theme-surface { background-color: #0E1324; }
+    html.dark .theme-container { background-color: #1A1F31; }
+    html.dark .theme-container-high { background-color: #24293B; }
+    html.dark .theme-text { color: #DDE1FA; }
+    html.dark .theme-text-muted { color: #D2C5B0; }
+    html.dark .theme-border { border-color: #4E4635; }
+    html.dark .theme-btn-primary { background-color: #F5C451; color: #3F2E00; }
+    html.dark .theme-btn-primary:hover { background-color: #FFE4AF; }
+    html.dark .theme-error-badge { background-color: #93000A; color: #FFDAD6; }
+    html.dark .theme-error-dot { background-color: #FFB4AB; }
+    html.dark .theme-error-text { color: #FFB4AB; }
+
+    #res-body {
+    white-space: pre-line;
+  }
+  

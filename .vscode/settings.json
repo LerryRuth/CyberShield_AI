@@ -14,5 +14,8 @@
             "database": "mysql",
             "username": "root"
         }
+    ],
+    "dataworkspace.excludedProjects": [
+        "cyberAI/cyberAI.sqlproj"
     ]
 }
